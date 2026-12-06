@@ -10,7 +10,10 @@
 <body>
     <div class="container mt-5">
         @if(session('admin_role') === 'admin')
-            <h2 class="mb-4">Jadwal Kegiatan Belajar Mengajar (KBM) - Semua Guru</h2>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0">Jadwal Kegiatan Belajar Mengajar (KBM) - Semua Guru</h2>
+                <a href="{{ route('kbm.create') }}" class="btn btn-primary">+ Tambah Jadwal</a>
+            </div>
         @elseif(session('admin_role') === 'guru' && isset($guru))
             <h2 class="mb-4">Jadwal Mengajar Saya</h2>
             <div class="alert alert-info">
@@ -110,16 +113,16 @@
                     rows += `<td class="text-center">${index + 1}</td>`;
                     
                     if (role === 'admin') {
-                        rows += `<td>${jadwal.guru.nama}</td>`;
-                        rows += `<td>${jadwal.guru.mapel}</td>`;
-                        rows += `<td>${jadwal.walas.namakelas}</td>`;
+                        rows += `<td>${jadwal.guru ? jadwal.guru.nama : '-'}</td>`;
+                        rows += `<td>${jadwal.guru ? jadwal.guru.mapel : '-'}</td>`;
+                        rows += `<td>${jadwal.walas ? jadwal.walas.display_nama : '-'}</td>`;
                     } else if (role === 'siswa') {
-                        rows += `<td>${jadwal.guru.nama}</td>`;
-                        rows += `<td>${jadwal.guru.mapel}</td>`;
+                        rows += `<td>${jadwal.guru ? jadwal.guru.nama : '-'}</td>`;
+                        rows += `<td>${jadwal.guru ? jadwal.guru.mapel : '-'}</td>`;
                     }
                     
                     if (role === 'guru') {
-                        rows += `<td>${jadwal.walas.namakelas}</td>`;
+                        rows += `<td>${jadwal.walas ? jadwal.walas.display_nama : '-'}</td>`;
                     }
                     
                     rows += `<td>${jadwal.hari}</td>`;
@@ -128,7 +131,13 @@
                     
                     if (role === 'admin') {
                         rows += `<td class="text-center">`;
-                        rows += `<a href="/kbm/kelas/${jadwal.idwalas}" class="btn btn-sm btn-info">Lihat Kelas</a>`;
+                        rows += `<a href="/kbm/kelas/${jadwal.idwalas}" class="btn btn-sm btn-info me-1">Lihat Kelas</a>`;
+                        rows += `<a href="/kbm/${jadwal.idkbm}/edit" class="btn btn-sm btn-warning me-1">Edit</a>`;
+                        rows += `<form action="/kbm/${jadwal.idkbm}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus jadwal ini?')">`;
+                        rows += `<input type="hidden" name="_token" value="{{ csrf_token() }}">`;
+                        rows += `<input type="hidden" name="_method" value="DELETE">`;
+                        rows += `<button type="submit" class="btn btn-sm btn-danger">Hapus</button>`;
+                        rows += `</form>`;
                         rows += `</td>`;
                     }
                     

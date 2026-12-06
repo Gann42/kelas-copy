@@ -19,6 +19,22 @@ class Walas extends Model
         'idguru',
     ];
 
+    protected $appends = [
+        'display_nama',
+    ];
+
+    public function getDisplayNamaAttribute(): string
+    {
+        $jenjang = trim((string) $this->jenjang);
+        $nama = trim((string) $this->namakelas);
+
+        if ($jenjang === '' || preg_match('/^' . preg_quote($jenjang, '/') . '(?:[\s\-]|$)/i', $nama)) {
+            return $nama;
+        }
+
+        return $jenjang . ' ' . $nama;
+    }
+
    public function guru()
 {
 return $this->belongsTo(guru::class, 'idguru');

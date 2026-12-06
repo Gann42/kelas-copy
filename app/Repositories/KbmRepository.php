@@ -67,4 +67,37 @@ class KbmRepository
     {
         return Walas::with(['kbm.guru'])->findOrFail($idwalas);
     }
+
+    public function getAllGuru()
+    {
+        return Guru::orderBy('nama')->get();
+    }
+
+    public function getAllWalas()
+    {
+        return Walas::with('guru')->orderBy('jenjang')->orderBy('namakelas')->get();
+    }
+
+    public function findById(int $idkbm)
+    {
+        return Kbm::findOrFail($idkbm);
+    }
+
+    public function create(array $data)
+    {
+        return Kbm::create($data);
+    }
+
+    public function update(int $idkbm, array $data)
+    {
+        $kbm = Kbm::findOrFail($idkbm);
+        $kbm->update($data);
+        return $kbm;
+    }
+
+    public function delete(int $idkbm): void
+    {
+        $kbm = Kbm::findOrFail($idkbm);
+        $kbm->delete();
+    }
 }

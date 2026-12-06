@@ -5,6 +5,7 @@ use App\Http\Controllers\adminController;
 use App\Http\Controllers\siswaController;
 use App\Http\Controllers\kontenController;
 use App\Http\Controllers\kbmController;
+use App\Http\Controllers\kelasController;
 
 // Landing page
 Route::get('/', [kontenController::class, 'landing'])->name('landing');
@@ -25,10 +26,26 @@ Route::middleware(['ceklogin'])->group(function () {
     // Logout
     Route::get('/logout', [adminController::class, 'logout'])->name('logout');
     
-    // CRUD Siswa - Create & Store hanya untuk admin
+    // CRUD Siswa & Kelas - hanya untuk admin
     Route::middleware(['admin'])->group(function () {
         Route::get('/siswa/create', [siswaController::class, 'create'])->name('siswa.create');
         Route::post('/siswa/store', [siswaController::class, 'store'])->name('siswa.store');
+
+        Route::get('/kelas', [kelasController::class, 'index'])->name('kelas.index');
+        Route::get('/kelas/create', [kelasController::class, 'create'])->name('kelas.create');
+        Route::post('/kelas/store', [kelasController::class, 'store'])->name('kelas.store');
+        Route::get('/kelas/{id}', [kelasController::class, 'show'])->name('kelas.show');
+        Route::get('/kelas/{id}/edit', [kelasController::class, 'edit'])->name('kelas.edit');
+        Route::put('/kelas/{id}', [kelasController::class, 'update'])->name('kelas.update');
+        Route::delete('/kelas/{id}', [kelasController::class, 'destroy'])->name('kelas.destroy');
+        Route::post('/kelas/{id}/siswa', [kelasController::class, 'addSiswa'])->name('kelas.siswa.store');
+        Route::delete('/kelas/{id}/siswa/{idkelas}', [kelasController::class, 'removeSiswa'])->name('kelas.siswa.destroy');
+
+        Route::get('/kbm/create', [kbmController::class, 'create'])->name('kbm.create');
+        Route::post('/kbm/store', [kbmController::class, 'store'])->name('kbm.store');
+        Route::get('/kbm/{id}/edit', [kbmController::class, 'edit'])->name('kbm.edit');
+        Route::put('/kbm/{id}', [kbmController::class, 'update'])->name('kbm.update');
+        Route::delete('/kbm/{id}', [kbmController::class, 'destroy'])->name('kbm.destroy');
     });
     
     // Ajax routes untuk data siswa

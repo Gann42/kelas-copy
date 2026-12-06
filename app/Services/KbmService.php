@@ -88,4 +88,33 @@ class KbmService
     {
         return $this->kbmRepository->getWalasWithKbm($idwalas);
     }
+
+    public function getFormOptions(): array
+    {
+        return [
+            'guruList' => $this->kbmRepository->getAllGuru(),
+            'walasList' => $this->kbmRepository->getAllWalas(),
+            'hariList' => ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'],
+        ];
+    }
+
+    public function findKbm(int $idkbm)
+    {
+        return $this->kbmRepository->findById($idkbm);
+    }
+
+    public function createKbm(array $data)
+    {
+        return $this->kbmRepository->create($data);
+    }
+
+    public function updateKbm(int $idkbm, array $data)
+    {
+        return $this->kbmRepository->update($idkbm, $data);
+    }
+
+    public function deleteKbm(int $idkbm): void
+    {
+        $this->kbmRepository->delete($idkbm);
+    }
 }
